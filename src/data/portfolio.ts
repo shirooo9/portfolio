@@ -1,8 +1,70 @@
+export const aboutLink = { id: 'about', label: 'About' } as const
+export const experienceLink = { id: 'experience', label: 'Experience' } as const
+export const workLink = { id: 'work', label: 'Work' } as const
+export const stackLink = { id: 'stack', label: 'Skills' } as const
+export const contactLink = { id: 'contact', label: 'Contact' } as const
+
+export const navigation = [
+  aboutLink,
+  experienceLink,
+  workLink,
+  stackLink,
+  contactLink,
+] as const
+
+export const workAction = 'View Selected Work'
+export const stackHeading = 'Tech Stack'
+export const skillLabels = {
+  heading: stackLink.label,
+  subtitle: 'Industrial automation, embedded systems, backend services and web tools.',
+  context: 'Context',
+  applied: 'Applied to',
+  previous: 'Previous category',
+  next: 'Next category',
+} as const
+
+export const contactLabels = {
+  send: 'Send an email',
+  sections: 'Sections',
+  elsewhere: 'Elsewhere',
+  together: 'Work together',
+  getInTouch: 'Get in touch',
+  copy: 'Copy Email',
+  copied: 'Copied!',
+  manual: 'Copy unavailable. Select the address to copy it manually.',
+  github: 'GitHub',
+  linkedin: 'LinkedIn',
+  email: 'Email',
+  top: 'Back to top',
+} as const
+
+export const workLabels = {
+  image: 'Image',
+  pause: 'Pause slideshow',
+  play: 'Play slideshow',
+  summary: 'Summary',
+  highlights: 'Highlights',
+  stack: stackHeading,
+  links: { github: 'GitHub', caseStudy: 'Case Study', demo: 'Live Demo' },
+} as const
+
+export const aboutLabels = {
+  identity: 'Identity / Dossier',
+  intro: 'Intro',
+  now: 'Now',
+  building: 'Building',
+  focus: 'Focus',
+  status: 'Status',
+  ethos: 'Ethos',
+  certifications: 'Certifications',
+} as const
+
 export interface Project {
   index: string
+  imageFolder: string
   title: string
   category: string
-  year: number
+  year?: number
   summary: string
   highlights: string[]
   techStack: string[]
@@ -14,8 +76,10 @@ export interface Portfolio {
   identity: {
     fullName: string
     handle: string
+    greeting: string
     roleHeadline: string
     tagline: string
+    focusTags: string[]
     status: string
     location: string
     email: string
@@ -24,10 +88,34 @@ export interface Portfolio {
     cvUrl?: string
   }
   stats: { label: string; value: string }[]
-  about: { bio: string; now: string[] }
-  expertise: { title: string; description: string; tags: string[] }[]
+  about: {
+    statement: string
+    intro: string
+    building: string
+    focus: string
+    tags: string[]
+    ethos: string
+    certifications: string[]
+  }
+  experience: {
+    heading: string
+    subtitle: string
+    roles: {
+      start: string
+      end: string
+      title: string
+      company: string
+      description: string
+    }[]
+  }
   projects: Project[]
-  techStack: { category: string; items: string[] }[]
+  techStack: {
+    category: string
+    summary: string
+    items: string[]
+    context: string
+    applications: string[]
+  }[]
   contact: { heading: string; subtext: string }
 }
 
@@ -35,149 +123,209 @@ export const portfolio: Portfolio = {
   identity: {
     fullName: 'Imam Riyanto',
     handle: 'imam.dev',
-    roleHeadline: 'Mechatronics & AI Engineer · Industrial Digitalization & Full-Stack Builder',
-    tagline: 'Bridging shop-floor industrial hardware, real-time data pipelines, and clean web applications.',
-    status: 'Open to Engineering & Software Opportunities',
-    location: 'Bekasi / West Java, Indonesia',
+    greeting: '👋 Nice to meet you',
+    roleHeadline: 'Mechatronics & AI Engineer · Industrial IoT, OT/IT Integration & Backend Engineering',
+    tagline: 'I connect factory equipment to software that tracks production, captures measurements and flags defects.',
+    focusTags: ['Industrial IoT', 'OT/IT', 'Backend', 'Automation'],
+    status: 'Available for work',
+    location: 'Jakarta, Indonesia',
     email: 'maximalibra090@gmail.com',
     github: 'https://github.com/shirooo9',
-    linkedin: 'https://linkedin.com/in/imamriyanto',
+    linkedin: 'https://www.linkedin.com/in/imam-riyanto',
   },
-  stats: [
-    {
-      label: 'Focus',
-      value: 'IIoT, Full-Stack & Automation',
-    },
-    {
-      label: 'Production Systems',
-      value: '4+ Deployed Shop-Floor & Web Solutions',
-    },
-    {
-      label: 'Devices Integrated',
-      value: '20+ Industrial HMIs, Sensors & Lab Instruments',
-    },
-    {
-      label: 'Background',
-      value: 'Mechatronics & Artificial Intelligence',
-    },
-  ],
+  get stats() {
+    return [
+      { label: 'Year building', value: '1' },
+      { label: 'Projects', value: String(this.projects.length) },
+      { label: 'Companies', value: String(new Set(this.experience.roles.map(role => role.company)).size) },
+      { label: 'GPA', value: '3.63' },
+    ]
+  },
   about: {
-    bio: 'I am a Mechatronics and Artificial Intelligence undergraduate focused on turning manual, fragmented manufacturing workflows into reliable software and connected hardware systems. I enjoy working across the full stack—from soldering custom serial interfaces and reading Modbus/MQTT telemetry to shipping containerized web apps and databases that operators actually rely on every day.',
-    now: [
-      'Finalizing undergraduate thesis (Tugas Akhir) on industrial web-to-HMI digitalization systems.',
-      'Wrapping up Production Digitalization internship work across pharmaceutical manufacturing lines.',
-      'Exploring lightweight self-hosted IIoT architectures and AI-assisted developer workflows.',
+    statement: 'I build software for the factory floor.',
+    intro: 'I’m Imam, a Mechatronics and Artificial Intelligence student at Universitas Pendidikan Indonesia in Purwakarta. I connect industrial equipment to the software operators use every day.',
+    building: 'Electronic labels and inspection tools',
+    focus: 'Industrial IoT and backend engineering',
+    tags: ['Modbus TCP', 'Node-RED', 'Go', 'Machine Vision', 'PLCs'],
+    ethos: 'There’s hard work, and then there’s insanely hard work.',
+    certifications: [
+      'Google for Education · Certified Educator Level 1 (Indonesian), Nov 2025',
+      'Cognitive Class · Data Analysis with Python, Dec 2025',
+      'IBM · Python for Data Science, Dec 2025',
     ],
   },
-  expertise: [
-    {
-      title: 'Industrial Digitalization & IIoT',
-      description: 'Connecting shop-floor machines, HMIs, and lab instruments into reliable automated data pipelines without heavy commercial middleware.',
-      tags: ['Modbus TCP', 'MQTT', 'Node-RED', 'RS-232 / Serial'],
-    },
-    {
-      title: 'Full-Stack Web Systems',
-      description: 'Building responsive operational dashboards, REST APIs, and relational database backends containerized for straightforward deployment.',
-      tags: ['React', 'Node.js', 'TypeScript', 'PostgreSQL'],
-    },
-    {
-      title: 'Embedded & Hardware Prototyping',
-      description: 'Designing custom microcontroller bridges, protocol converters, and hardware fixtures to modernize legacy equipment.',
-      tags: ['Arduino', 'C/C++', 'DB25 / Parallel', '3D Printing'],
-    },
-    {
-      title: 'Vision Inspection & Automation',
-      description: 'Integrating industrial vision sensors and automated validation scripts to catch defects and anomalies early.',
-      tags: ['Keyence IV4', 'Python', 'Apps Script', 'Linux / Docker'],
-    },
-  ],
+  experience: {
+    heading: 'Trajectory',
+    subtitle: 'From wiring control panels to building production software.',
+    roles: [
+      {
+        start: 'Feb 2026',
+        end: 'Aug 2026',
+        title: 'Electrical Engineer Intern',
+        company: 'PT. Andalan Utama Teknologi Otomasi (AUTO)',
+        description: 'I wired control panels, drew electrical schematics and helped commission Beckhoff PLCs and Cognex barcode readers for parcel identification.',
+      },
+      {
+        start: 'Sep 2026',
+        end: 'Present',
+        title: 'Production Digitalization Intern',
+        company: 'PT. Saka Farma Laboratories (Kalbe Consumer Health)',
+        description: 'I build electronic labels for 21 HMIs, collect readings from production instruments and automate bottle inspection reports.',
+      },
+    ],
+  },
   projects: [
     {
       index: '01',
-      title: 'E-Labeling Web & HMI Integration System',
-      category: 'Full-Stack · IIoT',
+      imageFolder: '01-e-label',
+      title: 'E-Label System',
+      category: 'Web · Industrial IoT',
       year: 2026,
-      summary: 'Containerized web platform integrated with ~20 Mitsubishi GOT2000 HMIs to replace paper-based equipment status labels with automated digital labeling and validation.',
+      summary: 'At PT. Saka Farma Laboratories, I built an electronic labeling system that connects a web application to 21 Mitsubishi HMIs across 3 production lines.',
       highlights: [
-        'Built React frontend, Node.js/Express REST API, and PostgreSQL 18 backend running via Docker Compose.',
-        'Engineered Modbus TCP register mapping (GD / holding registers) for real-time batch and equipment status sync across production lines.',
-        'Implemented dual-operator password verification, hold-time expiration logic, and role-based access control (RBAC) aligned with URS requirements.',
+        'Built the operator interface in React.',
+        'Developed the backend in Go with PostgreSQL for label data.',
+        'Connected the application to the Mitsubishi HMIs over Modbus TCP.',
       ],
-      techStack: ['React', 'Node.js', 'PostgreSQL', 'Modbus TCP', 'Docker', 'GT Designer3'],
+      techStack: ['Go', 'React', 'PostgreSQL', 'Modbus TCP', 'Mitsubishi HMI'],
     },
     {
       index: '02',
-      title: 'Electronic In-Process Control (E-IPC) Data Acquisition',
-      category: 'IIoT · Backend',
+      imageFolder: '02-silica-gel',
+      title: 'Silica Gel Inspection',
+      category: 'Machine Vision',
       year: 2026,
-      summary: 'Automated multi-line data acquisition infrastructure capturing live measurement data from analytical scales, hardness testers, and moisture analyzers into centralized databases.',
+      summary: 'I built a Node.js dashboard at PT. Saka Farma Laboratories to track 3 types of bottle defects across 4 product variants.',
       highlights: [
-        'Developed resilient Python serial-to-USB ingestion services managed via Linux systemd on Ubuntu mini PCs.',
-        'Eliminated manual transcription errors across Lines 2 & 3 by parsing live RS-232 outputs directly into structured SQL logs.',
-        'Authored 5 User Requirement Specification (URS) documents covering analytical, disintegration, hardness, moisture, and leak-testing instruments.',
+        'Integrated a Keyence IV4 vision sensor to capture inspection results.',
+        'Automated PDF batch reports with photos of rejected bottles.',
+        'Stored inspection data locally during database outages.',
       ],
-      techStack: ['Python', 'Linux systemd', 'Serial / RS-232', 'MariaDB', 'Ubuntu'],
+      techStack: ['Node.js', 'Keyence IV4'],
       repositoryStatus: 'Internal / Private',
     },
     {
       index: '03',
-      title: 'Automated Silica Gel Vision Inspection Pipeline',
-      category: 'Vision · IIoT',
+      imageFolder: '03-e-ipc',
+      title: 'Electronic In-Process Control (E-IPC)',
+      category: 'Industrial IoT',
       year: 2026,
-      summary: 'Real-time inline quality inspection system on a high-speed bottling conveyor using an industrial vision sensor and lightweight telemetry streaming.',
+      summary: 'At PT. Saka Farma Laboratories, I automated the collection of instrument readings across 3 tablet production lines.',
       highlights: [
-        'Configured and calibrated a Keyence IV4 vision sensor to verify silica gel packet presence on moving bottling lines.',
-        'Streamed structured JSON detection payloads over MQTT into Node-RED for live monitoring and event logging.',
-        'Designed a lightweight, self-hosted telemetry architecture without proprietary middleware lock-in.',
+        'Built 7 data pipelines with Python and Node-RED.',
+        'Captured readings from analytical scales, hardness testers and moisture analyzers.',
+        'Kept the existing receipt printers working alongside digital collection.',
       ],
-      techStack: ['Keyence IV4', 'MQTT', 'Node-RED', 'JSON', 'IIoT'],
+      techStack: ['Python', 'Node-RED', 'RS-232'],
       repositoryStatus: 'Internal / Private',
     },
     {
       index: '04',
-      title: 'Custom Parallel-to-Serial Legacy Instrument Converter',
-      category: 'Hardware · Embedded',
-      year: 2026,
-      summary: 'Low-cost custom hardware bridge enabling legacy parallel-port laboratory testers to stream digital measurement printouts directly to modern PCs.',
+      imageFolder: '04-firefighting-robot',
+      title: 'Firefighting Robot',
+      category: 'Robotics · Vision',
+      summary: 'I built a robot that follows a marked path while looking for fire.',
       highlights: [
-        'Engineered and soldered a custom DB25 male-to-Arduino Nano V3 (USB-C) hardware interface.',
-        'Captured parallel printer port signals from a Pharma Test PTZ AUTO 4 disintegration tester and translated them into clean serial data streams.',
-        'Enabled legacy equipment integration into the plant\'s digital E-IPC pipeline at a fraction of commercial adapter cost.',
+        'Used PID control to correct the robot’s position relative to the line.',
+        'Implemented real-time fire detection with Python and OpenCV.',
       ],
-      techStack: ['Arduino Nano', 'C/C++', 'DB25 Parallel', 'Serial / UART', 'Soldering'],
+      techStack: ['Python', 'OpenCV', 'PID'],
+    },
+    {
+      index: '05',
+      imageFolder: '05-smart-door-lock',
+      title: 'Smart Door Lock System',
+      category: 'Embedded Systems',
+      summary: 'As a research assistant on a faculty project, I built a prototype that lets users operate a door lock from a mobile app.',
+      highlights: [
+        'Used an ESP32 to control a solenoid lock.',
+        'Connected the mobile app to the prototype so users could operate the lock remotely.',
+      ],
+      techStack: ['ESP32', 'Solenoid lock'],
+    },
+    {
+      index: '06',
+      imageFolder: '06-yamaha-fortuna',
+      title: 'Yamaha Fortuna Cirebon Website',
+      category: 'Web Development',
+      summary: 'I developed a dynamic company profile website for Yamaha Fortuna Cirebon.',
+      highlights: [
+        'Built the web application with Laravel.',
+        'Styled the pages with Tailwind CSS.',
+        'Used PostgreSQL to store the site’s data.',
+      ],
+      techStack: ['Laravel', 'Tailwind CSS', 'PostgreSQL'],
     },
   ],
   techStack: [
     {
-      category: 'Languages',
-      items: ['TypeScript', 'JavaScript', 'Python', 'C/C++', 'SQL'],
-    },
-    {
-      category: 'Web & Databases',
-      items: ['React', 'Node.js', 'Express', 'Tailwind CSS', 'PostgreSQL', 'MariaDB'],
-    },
-    {
-      category: 'Industrial & IIoT',
+      category: 'Industrial Automation & Electrical',
+      summary: 'PLC configuration, operator interfaces and machine vision.',
       items: [
-        'Modbus TCP',
-        'MQTT',
-        'Node-RED',
-        'RS-232 / Serial',
-        'Mitsubishi GOT2000 (GT Designer3)',
+        'Mitsubishi GOT2000',
+        'GT Designer3',
+        'Beckhoff',
+        'Omron',
+        'Siemens',
+        'Weintek',
+        'Cognex DataMan 380',
         'Keyence IV4',
+        'Electrical schematics',
+        'Panel wiring',
+      ],
+      context: 'Factory automation and inspection',
+      applications: [
+        'Wired control panels and drew electrical schematics at AUTO.',
+        'Helped commission Beckhoff PLCs and Cognex barcode readers.',
+        'Integrated a Keyence IV4 sensor for bottle inspection.',
       ],
     },
     {
-      category: 'Hardware & Prototyping',
-      items: ['Arduino', 'Embedded Interfacing', 'DB25 / UART', '3D Printing'],
+      category: 'IoT and Embedded Systems',
+      summary: 'Device communication, messaging and instrument data collection.',
+      items: ['MQTT', 'RabbitMQ (AMQP)', 'Node-RED'],
+      context: 'E-IPC and Smart Door Lock',
+      applications: [
+        'Collected instrument readings across three tablet lines.',
+        'Built seven data pipelines with Python and Node-RED.',
+        'Used an ESP32 to operate a solenoid lock from a mobile app.',
+      ],
     },
     {
-      category: 'DevOps & Environment',
-      items: ['Docker / Docker Compose', 'Linux (Ubuntu, systemd, SSH)', 'WSL', 'Git'],
+      category: 'Backend & Databases',
+      summary: 'Backend services and relational databases for production systems.',
+      items: [
+        'Go (Gin)',
+        'Python',
+        'Node.js',
+        'JavaScript',
+        'C/C++',
+        'SQL',
+        'PostgreSQL',
+        'MariaDB',
+        'MySQL',
+      ],
+      context: 'E-Label and Silica Gel Inspection',
+      applications: [
+        'Built the E-Label backend in Go with PostgreSQL.',
+        'Connected 21 Mitsubishi HMIs over Modbus TCP.',
+        'Stored inspection results locally during database outages.',
+      ],
+    },
+    {
+      category: 'Web Frameworks & Tools',
+      summary: 'Operator dashboards, company websites and deployment tools.',
+      items: ['React', 'Tailwind CSS', 'Laravel', 'Docker', 'Nginx', 'Ubuntu Linux', 'Git'],
+      context: 'E-Label and Yamaha Fortuna Cirebon',
+      applications: [
+        'Built the operator interface for electronic labels in React.',
+        'Developed a company profile website with Laravel.',
+        'Styled the website with Tailwind CSS.',
+      ],
     },
   ],
   contact: {
-    heading: 'Let\'s build something reliable.',
-    subtext: 'Open to discussing Mechatronics, Industrial Digitalization, IIoT, or Full-Stack engineering opportunities.',
+    heading: 'Let\'s Build Something.',
+    subtext: 'The fastest way to reach me is by email.',
   },
 }

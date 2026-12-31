@@ -1,0 +1,1 @@
+Monochrome brand marks from [Simple Icons v15.0.0](https://github.com/simple-icons/simple-icons/tree/15.0.0/icons). The paths are stored locally and used as CSS masks. See the [collection license](https://github.com/simple-icons/simple-icons/blob/15.0.0/LICENSE.md) and [brand guidelines](https://github.com/simple-icons/simple-icons/blob/15.0.0/DISCLAIMER.md).
