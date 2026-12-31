@@ -24,7 +24,7 @@ export default function ScrollIntro({ label, title, subtitle, progress, end, ope
   return (
     <>
       <motion.div className="chapter-intro" style={{ transform, opacity }} inert={!opening}>
-        <p className="flex items-center gap-4 font-mono text-xs tracking-[0.28em] text-accent uppercase after:h-px after:w-12 after:bg-border md:text-sm">{label}</p>
+        {label && <p className="flex items-center gap-4 font-mono text-xs tracking-[0.28em] text-accent uppercase after:h-px after:w-12 after:bg-border md:text-sm">{label}</p>}
         <p className="chapter-title">{title}</p>
         <p className="max-w-2xl text-base leading-relaxed text-balance text-muted-foreground md:text-xl">{subtitle}</p>
         <button type="button" onClick={onContinue} aria-label={title} className="grid size-11 cursor-pointer place-items-center rounded-full text-muted-foreground hover:text-accent">

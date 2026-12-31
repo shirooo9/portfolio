@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import ScrollIntro from '../ScrollIntro'
 import { useScrollSteps } from '../useScrollSteps'
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight } from 'lucide-react'
-import { portfolio, skillLabels, stackHeading, stackLink } from '../../data/portfolio'
+import { portfolio, skillLabels, stackLink } from '../../data/portfolio'
 
 const groups = portfolio.techStack
 const intro = 0.24
@@ -160,7 +160,7 @@ export default function TechStack() {
       <div className="skills-stage overflow-clip">
         {pinned ? (
           <ScrollIntro
-            label={stackHeading}
+            label=""
             title={skillLabels.heading}
             subtitle={skillLabels.subtitle}
             progress={scrollYProgress}
